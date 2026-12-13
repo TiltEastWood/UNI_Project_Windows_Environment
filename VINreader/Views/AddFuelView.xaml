@@ -1,0 +1,29 @@
+﻿<Window x:Class="VINreader.Views.AddFuelView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Degvielas uzskaite"
+        Height="400"
+        Width="400"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Pievienot degvielas uzpildi" FontSize="18" FontWeight="Bold" Grid.Row="0"/>
+        <TextBlock Text="Kilometri" Grid.Row="1"></TextBlock>
+        <TextBox Text="{Binding Kilometers, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Margin="0 15 10 0" VerticalContentAlignment="Center" ToolTip="Nobrauktie kilometri"/>
+        <TextBlock Text="Litri" Grid.Row="2"></TextBlock>
+        <TextBox Text="{Binding Liters, UpdateSourceTrigger=PropertyChanged}" Grid.Row="2" Margin="0 15 10 0" VerticalContentAlignment="Center" ToolTip="Uzpildītie litri"/>
+        <TextBlock Text="Cena" Grid.Row="3"></TextBlock>
+        <TextBox Text="{Binding Cost, UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Margin="0 15 10 0" VerticalContentAlignment="Center" ToolTip="Samaksātā summa EUR"/>
+        <TextBlock Text="Datums" Grid.Row="4"></TextBlock>
+        <DatePicker x:Name="FuelDatePicker" SelectedDate="{Binding FuelDate, Mode=TwoWay}" Grid.Row="4" Margin="0 15 10 0"/>
+        <Button Grid.Row="5" Content="Saglabāt uzpildi" Width="150"  Height="35" HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding SaveFuelCommand}"/>
+    </Grid>
+</Window>

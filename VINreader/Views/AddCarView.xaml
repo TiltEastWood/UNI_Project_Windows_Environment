@@ -1,0 +1,33 @@
+﻿<Window x:Class="VINreader.Views.AddCarView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VINreader.Views"
+        mc:Ignorable="d"
+        Title="Add Car" Height="600" Width="600">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Pievienot auto" HorizontalAlignment="Center" Margin="0 10 0 0"></TextBlock>
+        <TextBlock Grid.Row="1" Text="Marka" Margin="15 0"></TextBlock>
+        <TextBlock Grid.Row="2" Text="Modelis" Margin="15 0"></TextBlock>
+        <TextBlock Grid.Row="3" Text="Numurzīme" Margin="15 0"></TextBlock>
+        <TextBlock Grid.Row="4" Text="VIN"  Margin="15 0"></TextBlock>
+        <TextBlock Grid.Row="5" Text="Tehniksā apskate" Margin="15 0"></TextBlock>
+        <TextBox Grid.Row="1" Height="35" Text="{Binding Brand, UpdateSourceTrigger=PropertyChanged}" Margin="15 10 15 10"></TextBox>
+        <TextBox Grid.Row="2" Height="35" Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}" Margin="15 10 15 10"></TextBox>
+        <TextBox Grid.Row="3" Height="35" Text="{Binding RegistrationNumber, UpdateSourceTrigger=PropertyChanged}" Margin="15 10 15 10"></TextBox>
+        <TextBox Grid.Row="4" Height="35" Text="{Binding VIN, UpdateSourceTrigger=PropertyChanged}" Margin="15 10 15 10"></TextBox>
+        <TextBox Grid.Row="5" Height="35" Text="{Binding TechnicalInspection, UpdateSourceTrigger=PropertyChanged}" Margin="15 10 15 10"></TextBox>
+        <Button Grid.Row="6" Height="60" Margin="350 0 100 0" Content="Pievienot" Command="{Binding AddCarCommand}"></Button>
+        <Button Grid.Row="6" Height="60" Margin="100 0 350 0" Content="Atcelt" Command="{Binding CancelCommand}"></Button>
+    </Grid>
+</Window>

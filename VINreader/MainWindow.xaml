@@ -1,0 +1,125 @@
+﻿<Window x:Class="VINreader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VINreader"
+        mc:Ignorable="d"
+        Title="VINreader" Height="800" Width="800">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="140"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="130"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0"
+                       FontSize="15"
+                       VerticalAlignment="Center">
+                <Run Text="Sveicināts, "/>
+                <Run Text="{Binding Name, Mode=OneWay}"/>
+                <Run Text="!"/>
+            </TextBlock>
+            <Button Grid.Column="1"
+                    Content="Tavi auto"
+                    Margin="5,5,5,0"
+                    Height="50"
+                    VerticalAlignment="Top"
+                    Command="{Binding YourCarCommand}"/>
+            <Button Grid.Column="2"
+                    Content="Pievienot auto"
+                    Margin="5"
+                    Command="{Binding AddCarCommand}"/>
+
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="110"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0"
+                       Text="VIN Meklēšana"
+                       VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1"
+                     Margin="5"
+                     Height="35"
+                     VerticalContentAlignment="Center"
+                     Text="{Binding SearchVinText, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Grid.Column="2"
+                    Height="50"
+                    Content="Meklēt"
+                    Margin="5"
+                    Command="{Binding SearchVinCommand}"/>
+        </Grid>
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0"
+                       Text="{Binding AutoChosenText}"
+                       VerticalAlignment="Center"
+                       Margin="50,0,0,0"/>
+            <StackPanel Grid.Row="1"
+                        Orientation="Horizontal">
+                <Button Content="Servisa informācija"
+                        Width="140"
+                        Height="50"
+                        Margin="0,0,10,0"/>
+                <Button Content="Pieteikt servisu"
+                        Width="140"
+                        Height="50"
+                        Command="{Binding ServiceRegCommand}"/>
+                <Button Content="Pievienot degvielu"
+                        Margin="10"
+                        Width="140"
+                        Height="50"
+                        Command="{Binding AddFuelCommand}"/>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35"/>
+                <RowDefinition Height="45"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0"
+                       Text="Papildu informācija par auto"
+                       VerticalAlignment="Center"/>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="90"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox Grid.Column="0"
+                          Margin="0,3,5,3"
+                          VerticalContentAlignment="Center"
+                          ItemsSource="{Binding ServiceHistory}"
+                          SelectedItem="{Binding SelectedService}"
+                          DisplayMemberPath="DisplayInfo"/>
+                <Button Grid.Column="1"
+                        Content="Rediģēt"
+                        Margin="5,3"
+                        Command="{Binding EditServiceCommand}"/>
+                <Button Grid.Column="2"
+                        Content="Dzēst"
+                        Margin="5,3"
+                        Command="{Binding DeleteServiceCommand}"/>
+
+            </Grid>
+            <TextBox Grid.Row="2"
+                     Text="{Binding AdditionalInfoText}"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"/>
+        </Grid>
+    </Grid>
+</Window>

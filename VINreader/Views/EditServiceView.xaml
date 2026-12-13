@@ -1,0 +1,26 @@
+﻿<Window x:Class="VINreader.Views.EditServiceView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rediģēt servisa ierakstu"
+        Height="430" Width="400"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Rediģēt servisa ierakstu" FontSize="18" FontWeight="Bold" Grid.Row="0"/>
+        <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" Margin="0,5" VerticalContentAlignment="Center"/>
+        <TextBox Text="{Binding Service, UpdateSourceTrigger=PropertyChanged}" Grid.Row="2" Margin="0,5" VerticalContentAlignment="Center"/>
+        <TextBox Text="{Binding Repair, UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Margin="0,5" VerticalContentAlignment="Center"/>
+        <DatePicker SelectedDate="{Binding StartDate, Mode=TwoWay}" Grid.Row="4" Margin="0,5"/>
+        <DatePicker SelectedDate="{Binding FinishDate, Mode=TwoWay}" Grid.Row="5" Margin="0,5"/>
+        <Button Grid.Row="6" Content="Saglabāt izmaiņas" Height="40" Width="150" HorizontalAlignment="Center" VerticalAlignment="Center" Command="{Binding SaveCommand}"/>
+    </Grid>
+</Window>
